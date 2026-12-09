@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מורן רבינוביץ · בקרוב משהו גדול קורה</title>
+<meta name="description" content="מורן רבינוביץ, מאמנת שחייה. בקרוב משהו גדול קורה. בינתיים: אימונים, לימוד שחייה ושיפור סגנון. כתבו לי בוואטסאפ.">
+<meta property="og:title" content="בקרוב משהו גדול קורה · מורן רבינוביץ">
+<meta property="og:image" content="assets/lagoon-wide.webp">
+<meta property="og:description" content="אימונים, לימוד שחייה ושיפור סגנון. כתבו לי בוואטסאפ.">
+<meta name="theme-color" content="#dfeef3">
+<link rel="preload" as="image" href="assets/lagoon-wide.webp" media="(min-aspect-ratio:4/5)">
+<link rel="preload" as="image" href="assets/lagoon-tall.webp" media="(max-aspect-ratio:4/5)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@400;700&family=Assistant:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#26211D; --brown:#7E7061; --pink:#DE1B87; --pink-700:#B0136A; --aqua:#92F6F8;
+    --x:50%; --y:55%; --peek:0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"Assistant",system-ui,sans-serif; color:var(--ink);
+    background:#7fb9cf; overflow:hidden; -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- behind the plastic: Sinai ---------- */
+  .scene{position:fixed;inset:-6%;width:112%;height:112%}
+  .scene{background:#1fb7c9 url(assets/lagoon-wide.webp) center 40%/cover no-repeat}
+  @media (max-aspect-ratio:4/5){ .scene{background-image:url(assets/lagoon-tall.webp);background-position:center 60%} }
+  .scene--far{filter:blur(13px) saturate(1.1)}
+  .scene--peek{
+    filter:blur(1px) saturate(1.1);
+    -webkit-mask-image:radial-gradient(circle calc(var(--peek) * 260px) at var(--x) var(--y),rgba(0,0,0,.85) 30%,transparent 100%);
+            mask-image:radial-gradient(circle calc(var(--peek) * 260px) at var(--x) var(--y),rgba(0,0,0,.85) 30%,transparent 100%);
+  }
+
+  /* ---------- the plastic sheet ---------- */
+  .sheet{
+    position:fixed; inset:-8% -6%; pointer-events:none;
+    transform-origin:50% 0;
+    animation:sway 9s ease-in-out infinite alternate;
+  }
+  .sheet svg{width:100%;height:100%;display:block}
+  .crinkle{opacity:.32}
+  @media (max-aspect-ratio:4/5){ .crinkle{opacity:.08} }
+  @keyframes sway{
+    0%  {transform:translate3d(0,0,0) skewX(0deg)}
+    50% {transform:translate3d(-0.8%,0.4%,0) skewX(-0.6deg)}
+    100%{transform:translate3d(0.6%,-0.2%,0) skewX(0.5deg)}
+  }
+  /* milky haze over everything, thinner where you peek */
+  .haze{
+    position:fixed; inset:0; pointer-events:none;
+    background:
+      radial-gradient(circle calc(var(--peek) * 170px) at var(--x) var(--y), rgba(255,255,255,0) 0%, rgba(255,255,255,0) 60%, transparent 100%),
+      linear-gradient(180deg, rgba(246,251,252,.46), rgba(236,246,248,.30) 55%, rgba(248,250,250,.42));
+    -webkit-mask-image:radial-gradient(circle calc(var(--peek) * 240px + 1px) at var(--x) var(--y), transparent 40%, #000 100%);
+            mask-image:radial-gradient(circle calc(var(--peek) * 240px + 1px) at var(--x) var(--y), transparent 40%, #000 100%);
+  }
+
+
+  /* ---------- content on the plastic ---------- */
+  main{
+    position:relative; z-index:4; min-height:100%; min-height:100dvh;
+    display:grid; grid-template-rows:auto 1fr auto; padding:clamp(20px,4vw,48px);
+    padding-bottom:max(clamp(20px,4vw,48px), env(safe-area-inset-bottom));
+  }
+  header{display:flex;align-items:center;gap:12px;justify-content:center}
+  header svg{width:54px;height:40px;flex:none;filter:drop-shadow(0 1px 1px rgba(255,255,255,.7))}
+  header .who{line-height:1.15;text-align:right}
+  header b{display:block;font-weight:800;font-size:17px;letter-spacing:.01em}
+  header span{font-size:14px;color:#4c433b;font-weight:600}
+
+  .hero{align-self:center;text-align:center;justify-self:center}
+  h1{
+    font-family:"Karantina",sans-serif; font-weight:700;
+    font-size:clamp(76px,13.5vw,210px); line-height:.8; letter-spacing:-.005em;
+    color:var(--ink);
+    text-shadow:0 1px 0 rgba(255,255,255,.55), 0 0 40px rgba(255,255,255,.55);
+  }
+  h1 em{font-style:normal;color:var(--pink);display:inline-block;transform:rotate(-2deg)}
+
+  .contact{
+    justify-self:center; width:min(560px,100%);
+    background:rgba(255,255,255,.78); backdrop-filter:blur(10px) saturate(1.2); -webkit-backdrop-filter:blur(10px) saturate(1.2);
+    border:1px solid rgba(255,255,255,.9); border-radius:22px;
+    box-shadow:0 18px 50px -18px rgba(20,50,70,.45);
+    padding:18px 18px 18px 18px; display:flex; align-items:center; gap:16px;
+  }
+  .contact p{flex:1;font-size:16px;line-height:1.35;color:var(--ink)}
+  .contact p b{display:block;font-weight:800;font-size:17px}
+  .wa{
+    flex:none; display:inline-flex; align-items:center; gap:10px; text-decoration:none;
+    background:var(--pink); color:#fff; font-weight:800; font-size:17px;
+    padding:14px 20px; border-radius:999px; min-height:48px;
+    box-shadow:0 8px 22px -8px rgba(222,27,135,.7);
+    transition:transform .2s cubic-bezier(.2,.8,.2,1), background-color .2s;
+  }
+  .wa:hover{background:var(--pink-700);transform:translateY(-2px)}
+  .wa:active{transform:translateY(0)}
+  .wa:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+  .wa svg{width:22px;height:22px}
+  .contact{flex-wrap:wrap}
+  .tel{flex-basis:100%;text-align:center;font-size:15px;color:#4a4038;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(74,64,56,.35)}
+  .tel:hover{color:var(--ink);text-decoration-color:currentColor}
+  .tel:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+  ::selection{background:var(--pink);color:#fff}
+
+  .hint{
+    position:fixed; z-index:4; left:50%; bottom:calc(env(safe-area-inset-bottom) + 6px); transform:translateX(-50%);
+    font-size:14px; color:#3d352e; opacity:.9; display:none; white-space:nowrap; transition:opacity .6s;
+  }
+  .hint.gone{opacity:0}
+
+  @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){ .hint{display:block} }
+  @media (max-width:560px){
+    .contact{flex-direction:column;align-items:stretch;text-align:center;padding:16px}
+    .wa{justify-content:center}
+    .tel{flex-basis:auto}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .sheet{animation:none}
+  }
+</style>
+</head>
+<body>
+
+
+<div class="scene scene--far" id="far"></div>
+<div class="scene scene--peek" id="peek"></div>
+
+<!-- Clear builder's polythene: crinkles lit by a low sun -->
+<div class="sheet" aria-hidden="true">
+  <svg preserveAspectRatio="none" viewBox="0 0 1000 1000">
+    <defs>
+      <filter id="crinkle" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <!-- fine crinkles, stretched vertically like a hanging sheet -->
+        <feTurbulence type="fractalNoise" baseFrequency="0.006 0.028" numOctaves="4" seed="7" result="fine"/>
+        <!-- big soft folds -->
+        <feTurbulence type="fractalNoise" baseFrequency="0.0016 0.006" numOctaves="2" seed="3" result="big"/>
+        <feComposite in="fine" in2="big" operator="arithmetic" k1="0" k2=".55" k3=".75" k4="0" result="n"/>
+        <feSpecularLighting in="n" surfaceScale="16" specularConstant="1.5" specularExponent="22" lighting-color="#ffffff" result="spec">
+          <feDistantLight azimuth="225" elevation="32"/>
+        </feSpecularLighting>
+        <feComponentTransfer in="spec" result="specA">
+          <feFuncA type="table" tableValues="0 0 .08 .55 1"/>
+        </feComponentTransfer>
+        <feDiffuseLighting in="n" surfaceScale="10" diffuseConstant="1" lighting-color="#ffffff" result="diff">
+          <feDistantLight azimuth="225" elevation="50"/>
+        </feDiffuseLighting>
+        <feColorMatrix in="diff" type="matrix" values="0 0 0 0 .42  0 0 0 0 .56  0 0 0 0 .63  -1.2 0 0 0 .78" result="shade"/>
+        <feMerge><feMergeNode in="shade"/><feMergeNode in="specA"/></feMerge>
+      </filter>
+      <filter id="soft" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1400" height="1400"><feGaussianBlur stdDeviation="7"/></filter>
+      <filter id="softer" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1400" height="1400"><feGaussianBlur stdDeviation="16"/></filter>
+      <filter id="edge" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1400" height="1400"><feGaussianBlur stdDeviation="1.2"/></filter>
+      <linearGradient id="folds" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#fff" stop-opacity=".0"/>
+        <stop offset=".12" stop-color="#fff" stop-opacity=".22"/>
+        <stop offset=".2" stop-color="#fff" stop-opacity="0"/>
+        <stop offset=".46" stop-color="#fff" stop-opacity=".16"/>
+        <stop offset=".52" stop-color="#fff" stop-opacity="0"/>
+        <stop offset=".78" stop-color="#fff" stop-opacity=".24"/>
+        <stop offset=".86" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <rect class="crinkle" width="1000" height="1000" filter="url(#crinkle)"/>
+    <g id="creases"></g>
+    <rect width="1000" height="1000" fill="url(#folds)"/>
+  </svg>
+</div>
+<div class="haze" aria-hidden="true"></div>
+
+<main>
+  <header>
+    <svg viewBox="8 30 84 62" aria-hidden="true"><path d="M18 70V52a16 16 0 0 1 32 0v18" fill="none" stroke="#7E7061" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 52a16 16 0 0 1 32 0v18" fill="none" stroke="#DE1B87" stroke-width="10" stroke-linecap="round"/><path d="M13 85q9.25-8 18.5 0t18.5 0t18.5 0t18.5 0" fill="none" stroke="#5FD8DB" stroke-width="7" stroke-linecap="round"/></svg>
+    <div class="who"><b>מורן רבינוביץ</b><span>מאמנת שחייה</span></div>
+  </header>
+
+  <section class="hero">
+    <h1>בקרוב משהו<br><em>גדול</em> קורה</h1>
+  </section>
+
+  <section class="contact" aria-label="יצירת קשר">
+    <p><b>אימונים, לימוד שחייה ושיפור סגנון</b>השרון והמרכז · לכל הרמות</p>
+    <a class="wa" href="https://wa.me/972523468834?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%95%D7%A8%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%90%D7%99%D7%9E%D7%95%D7%A0%D7%99%20%D7%A9%D7%97%D7%99%D7%99%D7%94." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>
+      כתבו לי בוואטסאפ
+    </a>
+    <a class="tel" href="tel:+972523468834">או התקשרו: <span dir="ltr">052-3468834</span></a>
+  </section>
+</main>
+<div class="hint" id="hint">העבירו את העכבר על הניילון כדי להציץ</div>
+
+<script>
+
+
+  // Creases in the polythene: long, mostly vertical folds hanging from the top,
+  // each one a wide soft glow, a thin bright ridge and a faint shadow beside it
+  (function(){
+    let seed = 11; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const NS = 'http://www.w3.org/2000/svg', g = document.getElementById('creases');
+    const add = (d, stroke, w, op, f) => {
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', d); p.setAttribute('fill', 'none'); p.setAttribute('stroke', stroke);
+      p.setAttribute('stroke-width', w); p.setAttribute('stroke-opacity', op); p.setAttribute('stroke-linecap', 'round');
+      if (f) p.setAttribute('filter', 'url(#' + f + ')');
+      g.appendChild(p);
+    };
+    for (let i = 0; i < 22; i++){
+      const x0 = r() * 1000, y0 = -40 + r() * 260, len = 380 + r() * 760;
+      const lean = (r() - .5) * 260, bow = (r() - .5) * 180;
+      const x1 = x0 + lean, y1 = Math.min(1040, y0 + len);
+      const cx = (x0 + x1) / 2 + bow, cy = (y0 + y1) / 2;
+      const d = `M${x0} ${y0} Q${cx} ${cy} ${x1} ${y1}`;
+      const sd = `M${x0 + 9} ${y0} Q${cx + 9} ${cy} ${x1 + 9} ${y1}`;
+      const big = r() > .6;
+      add(sd, '#1f4d63', big ? 46 : 22, big ? .13 : .08, big ? 'softer' : 'soft');
+      add(d, '#ffffff', big ? 120 : 48, big ? .30 : .20, big ? 'softer' : 'soft');
+      add(d, '#ffffff', big ? 10 : 5, big ? .35 : .22, 'soft');
+      if (big) add(d, '#ffffff', 1.6, .42, 'edge');
+    }
+    // a few short crumples near the top corners
+    for (let i = 0; i < 18; i++){
+      const side = i % 2 ? 80 + r() * 160 : 760 + r() * 160;
+      const y0 = r() * 120, d = `M${side} ${y0} q${(r()-.5)*90} ${60 + r()*80} ${(r()-.5)*140} ${120 + r()*120}`;
+      add(d, '#ffffff', 1.2, .3, 'edge'); add(d, '#ffffff', 30, .2, 'soft');
+    }
+  })();
+
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let tx = innerWidth * .5, ty = innerHeight * .55, x = tx, y = ty, peek = 0, want = 0, last = 0, idleT = 0;
+  const hint = document.getElementById('hint');
+
+  function move(e){
+    const p = e.touches ? e.touches[0] : e;
+    tx = p.clientX; ty = p.clientY; want = 1; last = performance.now();
+    if (hint) hint.classList.add('gone');
+  }
+  addEventListener('pointermove', move, {passive:true});
+  addEventListener('touchmove', move, {passive:true});
+  addEventListener('pointerleave', () => { want = 0 });
+
+  let running = false, lastFrame = 0;
+  function tick(t){
+    if (document.hidden){ running = false; return; }
+    const idle = t - last > 2600;
+    if (idle){
+      if (t - lastFrame < 33){ requestAnimationFrame(tick); return; }   // drift at ~30fps
+      idleT += 0.008;
+      tx = innerWidth * (.5 + .28 * Math.sin(idleT * 2.1));
+      ty = innerHeight * (.58 + .12 * Math.sin(idleT * 3.3));
+      want = .75;
+    }
+    lastFrame = t;
+    x += (tx - x) * .08; y += (ty - y) * .08; peek += (want - peek) * .05;
+    root.style.setProperty('--x', x.toFixed(1) + 'px');
+    root.style.setProperty('--y', y.toFixed(1) + 'px');
+    root.style.setProperty('--peek', peek.toFixed(3));
+    requestAnimationFrame(tick);
+  }
+  function start(){ if (!running && !reduce && !document.hidden){ running = true; requestAnimationFrame(tick); } }
+  document.addEventListener('visibilitychange', start);
+  addEventListener('pointermove', start, {passive:true});
+  start();
+</script>
+</body>
+</html>
